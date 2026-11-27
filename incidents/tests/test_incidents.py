@@ -133,7 +133,7 @@ class SessionTests(TestCase):
 
     def test_invalid_login_is_generic(self):
         response = self.client.post(reverse("login"), {"username": "reporter", "password": "wrong"})
-        self.assertContains(response, "Check your username and password.")
+        self.assertContains(response, "Impossible de vous connecter. Vérifiez votre nom d’utilisateur et votre mot de passe.")
         self.assertNotIn("_auth_user_id", self.client.session)
 
     def test_login_rotates_existing_session_key(self):

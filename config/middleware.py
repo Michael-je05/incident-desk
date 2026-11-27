@@ -14,7 +14,8 @@ class ResponsePolicyMiddleware:
                 "frame-ancestors 'none'; form-action 'self'"
             )
         response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
-        # Never let a shared cache retain private/authentication pages.
-        if request.user.is_authenticated or request.path.startswith("/accounts/"):
+        # The public CV page includes the menu's CSRF-protected login form.
+        # Keep its per-session token out of shared caches too.
+        if request.user.is_authenticated or request.path.startswith("/accounts/") or request.path == "/":
             response.headers["Cache-Control"] = "no-store, private"
         return response

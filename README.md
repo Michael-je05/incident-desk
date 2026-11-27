@@ -2,7 +2,7 @@
 
 A small, working incident-management application for an application-security capstone. Start with a safe private reporting workflow, push it to your personal GitHub repository, deploy it, and add functionality and security automation over six weeks.
 
-**Version 0:** login/logout, private incident creation/list/detail, administrator-managed accounts, migrations, synthetic local sample records, and automated security regression tests. No public registration, file uploads, email, analyst assignment, comments or status workflow yet.
+**Current course build:** a public CV/portfolio landing page, login/logout, private incident creation/list/detail, a separate application-administrator role, migrations, synthetic local sample records, and automated security regression tests. No public registration, file uploads, email, analyst assignment, comments or status workflow yet.
 
 ![Incident Desk workspace](docs/images/workspace.png)
 
@@ -98,6 +98,8 @@ python manage.py test --settings=config.settings.ci
 PostgreSQL test credentials need permission to create/drop a disposable test database; the local course DB user has this. Never run tests against production. `test` and `ci` settings intentionally use fast MD5 hashes only to speed isolated tests; they must never be selected for a deployment. Local/production use Django's normal password hashers.
 
 `.github/workflows/tests.yml` runs both test variants on pushes and pull requests. SAST, dependency/secret scanning and DAST are deliberately left as milestones in [docs/MILESTONES.md](docs/MILESTONES.md).
+
+The home page presents the CV supplied for the course. The authenticated incident workspace is under `/incidents/`. See [docs/ROLES.md](docs/ROLES.md) for the administrator-group setup. GitHub Actions provides CI; the connected Vercel project provides automatic deployment. The existing Vercel integration may deploy before the GitHub checks finish, so it is not a release gate by itself.
 
 ## 5. Publish your code to GitHub
 

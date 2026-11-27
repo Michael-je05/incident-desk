@@ -1,9 +1,59 @@
 {% load static %}<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}Incident Desk{% endblock %}</title><link rel="stylesheet" href="{% static 'css/app.css' %}"></head>
-<body><a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><div class="header-inner"><a class="brand" href="{% url 'incidents:list' %}"><span class="brand-mark" aria-hidden="true">i.</span> Incident Desk</a>
-<div class="account-nav">{% if user.is_authenticated %}<span class="identity">{{ user.get_username }}</span>
-<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="button-quiet" type="submit">Log out <span aria-hidden="true">↗</span></button></form>{% else %}<span class="course-label">APPLICATION SECURITY / STARTER 01</span>{% endif %}</div></div></header>
-<main id="main" class="page-shell">{% if messages %}<div class="messages" role="status">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main>
-<footer class="site-footer"><span>Incident Desk</span><span>Course workspace · Synthetic data only</span></footer></body></html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}EHOUO Michael Jonhatan · CV{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <link rel="stylesheet" href="{% static 'css/portfolio.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{% url 'home' %}" aria-label="EHOUO Michael Jonhatan, accueil">
+        <span class="brand-mark" aria-hidden="true">M.</span>
+        <span>EHOUO <span class="brand-light">Michael Jonhatan</span></span>
+      </a>
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <a href="{% url 'home' %}#parcours">Parcours</a>
+        <a href="{% url 'home' %}#competences">Compétences</a>
+        {% if user.is_authenticated %}<a href="{% url 'incidents:list' %}">Incidents</a>{% endif %}
+      </nav>
+      <div class="account-nav">
+        {% if user.is_authenticated %}
+          <div class="identity-stack">
+            <span class="identity">{{ user.get_username }}</span>
+            <span class="role-badge">{% if is_incident_admin %}Administrateur{% else %}Utilisateur{% endif %}</span>
+          </div>
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+            <button class="button-quiet" type="submit">Déconnexion <span aria-hidden="true">↗</span></button>
+          </form>
+        {% else %}
+          <details class="login-menu">
+            <summary class="button-primary">Connexion <span aria-hidden="true">⌄</span></summary>
+            <div class="login-popover">
+              <p class="eyebrow">ESPACE INCIDENTS</p>
+              <form method="post" action="{% url 'login' %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{% url 'incidents:list' %}">
+                <label for="menu_username">Nom d’utilisateur</label>
+                <input class="menu-input" type="text" name="username" id="menu_username" autocomplete="username" maxlength="150" required>
+                <label for="menu_password">Mot de passe</label>
+                <input class="menu-input" type="password" name="password" id="menu_password" autocomplete="current-password" required>
+                <button class="button-primary full-width" type="submit">Se connecter <span aria-hidden="true">→</span></button>
+              </form>
+              <a class="menu-footer" href="{% url 'login' %}">Ouvrir la page de connexion</a>
+            </div>
+          </details>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+  <main id="main" class="page-shell">
+    {% if messages %}<div class="messages" role="status">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer"><span>EHOUO Michael Jonhatan</span><span>Portfolio · Espace incidents · Abidjan</span></footer>
+</body>
+</html>

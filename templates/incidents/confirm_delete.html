@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Confirmer la suppression · Incident Desk{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'incidents:detail' object.pk %}">← Annuler et revenir au signalement</a>
+<section class="card delete-card"><p class="eyebrow">ACTION ADMINISTRATEUR</p><h1>Supprimer {{ object.reference }} ?</h1><p>Vous allez supprimer définitivement le signalement <strong>{{ object.title }}</strong> créé par <strong>{{ object.created_by.get_username }}</strong>.</p><p class="muted">Cette opération ne peut pas être annulée.</p><form method="post">{% csrf_token %}<div class="form-actions"><button class="button-danger" type="submit">Confirmer la suppression</button><a class="button-quiet" href="{% url 'incidents:detail' object.pk %}">Annuler</a></div></form></section>
+{% endblock %}

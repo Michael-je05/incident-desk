@@ -1,11 +1,16 @@
-{% extends 'base.html' %}{% block title %}Sign in · Incident Desk{% endblock %}
-{% block content %}<div class="login-layout"><section class="login-intro"><p class="eyebrow">A SMALL APP. A SECURE FOUNDATION.</p>
-<h1>Make the first<br>report count.</h1><p class="lead">A focused workspace to record incidents, keep the details together, and build better security habits.</p>
-<div class="intro-note"><span class="note-number">01 /</span><p>Version 0 starts with the essentials. Your course milestones turn this foundation into a complete incident workflow.</p></div></section>
-<section class="card login-card"><p class="eyebrow">YOUR WORKSPACE</p><h2>Sign in</h2><p class="muted">Use the account created by your administrator.</p>
-{% if form.errors %}<div class="form-alert" role="alert">We couldn't sign you in. Check your username and password.</div>{% endif %}
-<form method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
-<label for="id_username">Username</label><input type="text" name="username" id="id_username" autocomplete="username" maxlength="150" autofocus required value="{{ form.username.value|default:'' }}">
-<label for="id_password">Password</label><input type="password" name="password" id="id_password" autocomplete="current-password" required>
-<button class="button-primary full-width" type="submit">Sign in <span aria-hidden="true">→</span></button></form>
-<p class="small muted login-footnote">No account? Ask your course administrator. Public registration is not enabled.</p></section></div>{% endblock %}
+{% extends 'base.html' %}
+{% block title %}Connexion · Incident Desk{% endblock %}
+{% block content %}
+<div class="login-layout">
+  <section class="login-intro"><p class="eyebrow">ESPACE INCIDENTS</p><h1>Un espace de travail clair et privé<span class="heading-dot">.</span></h1><p class="lead">Connectez-vous pour enregistrer et consulter vos signalements de cours.</p><div class="intro-note"><span class="note-number">INFO /</span><p>Les comptes sont créés par l’administrateur. L’inscription publique est désactivée.</p></div></section>
+  <section class="card login-card"><p class="eyebrow">VOTRE ESPACE</p><h2>Connexion</h2><p class="muted">Utilisez le compte qui vous a été attribué.</p>
+    {% if form.errors %}<div class="form-alert" role="alert">Impossible de vous connecter. Vérifiez votre nom d’utilisateur et votre mot de passe.</div>{% endif %}
+    <form method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+      <label for="id_username">Nom d’utilisateur</label><input type="text" name="username" id="id_username" autocomplete="username" maxlength="150" autofocus required value="{{ form.username.value|default:'' }}">
+      <label for="id_password">Mot de passe</label><input type="password" name="password" id="id_password" autocomplete="current-password" required>
+      <button class="button-primary full-width" type="submit">Se connecter <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="small muted login-footnote">Besoin d’un compte ? Contactez l’administrateur du cours.</p>
+  </section>
+</div>
+{% endblock %}

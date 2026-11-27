@@ -7,10 +7,10 @@ class IncidentForm(forms.ModelForm):
         # Ownership is never accepted from the browser.
         fields = ["title", "description"]
         widgets = {
-            "title": forms.TextInput(attrs={"placeholder": "A short, descriptive title", "autofocus": True}),
-            "description": forms.Textarea(attrs={"rows": 8, "placeholder": "What happened? Include synthetic details only."}),
+            "title": forms.TextInput(attrs={"placeholder": "Un titre court et précis", "autofocus": True}),
+            "description": forms.Textarea(attrs={"rows": 8, "placeholder": "Que s’est-il passé ? Utilisez des données fictives."}),
         }
         help_texts = {
-            "title": "3–150 characters.",
-            "description": "10–5,000 characters. Use plain text; do not enter passwords or personal data.",
+            "title": "3 à 150 caractères.",
+            "description": "10 à 5 000 caractères. Pas de mot de passe ni de donnée personnelle.",
         }

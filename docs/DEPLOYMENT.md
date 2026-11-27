@@ -57,6 +57,12 @@ Deploy through the connected repository. Check build logs and record the commit.
 
 This project contains deployment configuration, but a local test does not establish a successful Vercel deployment. Record your actual deployment URL and evidence.
 
+## CI/CD flow
+
+The repository's `starter-tests` GitHub Actions workflow runs on pushes, pull requests and manual dispatch. It checks for uncommitted migrations, runs the SQLite test suite, and runs the PostgreSQL test suite against an isolated service database. Vercel's connected Git integration builds and deploys commits automatically according to the Vercel project's branch settings.
+
+The current integration starts Vercel deployments independently of Actions, so a deployment can finish before a failing check is reported. Confirm the deployment commit and the Actions result separately. To require a green check before production release, the deployment flow must be changed to a platform-supported gated release; do not claim this gate exists until it has been configured and demonstrated.
+
 ## 4. Preview and security testing
 
 Do not point preview builds at production data. Use a separate test database/environment or restrict initial deployment to your stable main branch until isolation is configured. Vercel Git integration may deploy automatically before GitHub tests finish; a red test is not a deployment gate by itself.
