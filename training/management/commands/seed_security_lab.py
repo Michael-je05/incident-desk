@@ -17,7 +17,8 @@ class Command(BaseCommand):
         ]:
             user, created = get_user_model().objects.get_or_create(username=name)
             if created:
-                user.set_password("local-training-only")
+                # Accepted risk: synthetic local-only account whose password is published in the exercise README.
+                user.set_password("local-training-only")  # nosemgrep: python.django.security.audit.unvalidated-password
                 user.save()
             Incident.objects.get_or_create(created_by=user, title=title, defaults={"description":description})
         self.stdout.write("Local fixtures ready: lab-alice / lab-bob, password local-training-only. Never use these accounts elsewhere.")

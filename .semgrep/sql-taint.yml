@@ -1,0 +1,23 @@
+rules:
+  - id: incident-desk-raw-sql-from-string-building
+    mode: taint
+    languages: [python]
+    severity: ERROR
+    message: >-
+      SQL text is built from a variable (f-string, concatenation or format) and then
+      executed with a raw cursor. Use the Django ORM or pass values as query parameters.
+    metadata:
+      cwe: "CWE-89: SQL Injection"
+      owasp: "A03:2021 - Injection"
+    pattern-sources:
+      - patterns:
+          - pattern-inside: |
+              def $F(..., $Q, ...):
+                ...
+          - pattern: $Q
+    pattern-sanitizers:
+      - pattern: int(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-inside: $CUR.execute($SQL, ...)
+          - pattern: $SQL
